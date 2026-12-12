@@ -306,7 +306,7 @@ footer { background: var(--tekst); color: var(--bakgrunn); padding: 3rem var(--k
 footer .innhold { max-width: var(--bred); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 1rem 3rem; justify-content: space-between; align-items: center; }
 footer a { color: var(--bakgrunn); }
 footer p { margin: 0; font-size: 1rem; }
-footer nav { display: flex; gap: 1.5rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 /* TikTok og deling. Delingsknappene vises først av del.js, så [hidden] må vinne over display. */
 [data-del][hidden] { display: none; }
 footer .sosialt { display: flex; flex-wrap: wrap; gap: 0.75rem; }
@@ -338,6 +338,25 @@ footer .sosialt a:hover, footer .sosialt button:hover { border-color: var(--bakg
 .nod { background: var(--krem); border-radius: 1.25rem; padding: 1.25rem 1.5rem; margin: 2rem 0; }
 .nod p { margin: 0; }
 
+/* Artiklene: svaret står først og litt større, appen og kildene kommer til slutt. */
+.smuler { color: var(--dempet); font-size: 1rem; margin: 0 0 1.25rem; }
+.smuler a { color: var(--dempet); }
+.artikkel h1 + p { font-size: clamp(1.15rem, 1.8vw, 1.35rem); }
+.appblokk { background: var(--mose-lys); border-radius: 1.25rem; padding: 1.5rem; margin: 2rem 0; }
+.appblokk p { margin: 0; }
+.appblokk .hent { margin: 1rem 0; }
+.kildeliste { padding-left: 1.25rem; font-size: 1rem; }
+.kildeliste li { margin: 0.4rem 0; overflow-wrap: anywhere; }
+.artikkelliste { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 2.5rem; }
+.artikkelliste li { position: relative; }
+.artikkelliste li:has(> img) { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.artikkelliste img { border-radius: 1rem; }
+.artikkelliste h2 { margin: 0; font-size: 1.4rem; line-height: 1.25; }
+.artikkelliste h2 a { color: var(--tekst); text-decoration: none; }
+.artikkelliste h2 a::after { content: ''; position: absolute; inset: 0; }
+.artikkelliste li:hover h2 a { text-decoration: underline; }
+.artikkelliste p { margin: 0.5rem 0 0; }
+
 @media (max-width: 760px) {
   .del .innhold, .loefte .innhold, .loefte dl { grid-template-columns: 1fr; }
   .to, .prov .innhold, .sitater { grid-template-columns: 1fr; }
@@ -348,6 +367,7 @@ footer .sosialt a:hover, footer .sosialt button:hover { border-color: var(--bakg
   .topplinje .bred-meny { display: none; }
   .kort4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grupper, .priser { grid-template-columns: 1fr; }
+  .artikkelliste li:has(> img) { grid-template-columns: 1fr; gap: 1rem; }
 }
 @media (max-width: 420px) {
   .kort4 h3 { font-size: 1.1rem; margin: 0.85rem 0.85rem 0.3rem; }
