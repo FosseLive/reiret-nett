@@ -1,5 +1,5 @@
-// reiretapp.no/app, lenken i TikTok-bioen (15.10.2026). Sender videre til riktig butikk: iPhone og
-// iPad til App Store, Android til Google Play når appen er ute der, og resten til forsiden.
+// reiretapp.no/app, lenken i TikTok-bioen (15.10.2026) og QR-koden. Sender videre til riktig butikk:
+// iPhone og iPad til App Store, Android til Google Play når appen er ute der, og resten til forsiden.
 // Lenkene står i siden (data-ios, data-android, data-annet), så den virker også uten skript.
 const ua = navigator.userAgent;
 const ios =

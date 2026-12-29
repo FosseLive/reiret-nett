@@ -170,9 +170,13 @@ function start(helt) {
 
   function oppdater(p) {
     const t = ut(klem(p / 0.3));
+    // Borte er borte: en usynlig kjøpsknapp skal ikke kunne trykkes, og når den er ute av scenen, lar
+    // fast.js linja nederst komme fram.
+    const borte = t > 0.98;
     for (const el of tekster) {
       el.style.opacity = String(1 - t);
-      el.style.transform = `translate3d(0, ${(-t * 7).toFixed(2)}vh, 0)`;
+      el.style.transform = `translate3d(0, ${borte ? -200 : (-t * 7).toFixed(2)}vh, 0)`;
+      el.style.visibility = borte ? 'hidden' : '';
     }
     dis.style.opacity = String(glatt(0.6, 0.97, p));
     const { z, v0, c0 } = regnUtsnitt(innUt(klem(p / 0.95)));

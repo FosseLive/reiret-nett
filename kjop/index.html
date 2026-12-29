@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://sfxxnisneospalfijczz.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Kjøp Reiret med Vipps</title>
-<meta name="description" content="Kjøp Reiret med Vipps: 79 kr i måneden eller 399 kr i året, med 7 dager gratis og ingen binding.">
+<title>Prøv Reiret gratis i 7 dager med Vipps</title>
+<meta name="description" content="Prøv Reiret gratis i 7 dager. Deretter 79 kr i måneden eller 399 kr i året med Vipps, uten binding. Ett abonnement for dere begge.">
 <meta name="theme-color" content="#faf4e3">
 <link rel="canonical" href="https://reiretapp.no/kjop/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://reiretapp.no/kjop/">
-<meta property="og:title" content="Kjøp Reiret med Vipps">
-<meta property="og:description" content="Kjøp Reiret med Vipps: 79 kr i måneden eller 399 kr i året, med 7 dager gratis og ingen binding.">
+<meta property="og:title" content="Prøv Reiret gratis i 7 dager med Vipps">
+<meta property="og:description" content="Prøv Reiret gratis i 7 dager. Deretter 79 kr i måneden eller 399 kr i året med Vipps, uten binding. Ett abonnement for dere begge.">
 <meta property="og:image" content="https://reiretapp.no/bilder/deling.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,29 +34,48 @@
   <article class="side kjop" data-side="kjop">
     <div class="kjop-topp">
       <div class="kjop-tekst">
-        <h1>Kjøp Reiret med Vipps</h1>
-        <p class="ingress">Appen for kommende fedre og partnere, gjennom svangerskapet og det første året. Hun får sin egen visning i samme app, og ett abonnement gjelder for dere begge.</p>
-        <p class="nod">Det holder at én av dere kjøper. Del Reiret med partneren i appen, så har dere det begge. Har du Reiret gjennom App Store eller Google Play, må du si opp der, ellers betaler du to ganger.</p>
+        <h1>Prøv Reiret gratis i 7 dager</h1>
+        <p class="ingress">Svangerskapsappen for dere begge.</p>
       </div>
-      <form class="kjop-skjema" data-samtykke="2026-12-26">
+      <div class="kjop-valg">
+        <form class="kjop-skjema" data-samtykke="2026-12-26">
         <fieldset class="planer">
           <legend>Velg abonnement</legend>
-          <label><input type="radio" name="plan" value="maned" checked data-linje="Du betaler ingenting de første 7 dagene. Etter det trekkes 79 kr hver måned til du sier opp."><span class="navn">Måned</span><span class="belop">79 kr</span><span class="per">i måneden</span></label>
-          <label><input type="radio" name="plan" value="ar" data-linje="Du betaler ingenting de første 7 dagene. Etter det trekkes 399 kr hvert år til du sier opp."><span class="navn">År</span><span class="belop">399 kr</span><span class="per">i året, rundt 33 kr i måneden</span></label>
+          <label><input type="radio" name="plan" value="maned" checked data-trekk="79 kr" data-deretter="Deretter 79 kr hver måned til du sier opp."><span class="navn">Måned</span><span class="belop">79 kr</span><span class="per">i måneden</span></label>
+          <label><input type="radio" name="plan" value="ar" data-trekk="399 kr" data-deretter="Deretter 399 kr hvert år til du sier opp."><span class="navn">År</span><span class="belop">399 kr</span><span class="per">i året, rundt 33&nbsp;kr i måneden</span></label>
         </fieldset>
-        <p class="vilkaar-kort">Ingen binding: du sier opp når du vil, og har 14 dagers angrerett. Les <a href="/vilkar/#vipps">vilkårene</a> og <a href="/personvern/">personvernerklæringen</a>.</p>
-        <label class="godta"><input type="checkbox" name="godtar" required>Jeg godtar vilkårene</label>
+        <ol class="forlop">
+          <li><b>I dag</b><b>0 kr</b></li>
+          <li><b data-om="5">Dag 6</b>Påminnelse på e-post</li>
+          <li><b data-om="7">Dag 8</b><b id="trekk">79 kr</b></li>
+        </ol>
+        <p class="vilkaar-kort"><b id="deretter" aria-live="polite">Deretter 79 kr hver måned til du sier opp.</b> Det gjør du når du vil, i Vipps. Når du går videre, godtar du <a href="/vilkar/#vipps">vilkårene</a>.</p>
         <button type="submit" class="vipps-inn" disabled><img src="/bilder/betal-med-vipps.svg" width="300" height="44" alt="Betal med Vipps"></button>
-        <p class="under" id="betaling" aria-live="polite">Du betaler ingenting de første 7 dagene. Etter det trekkes 79 kr hver måned til du sier opp.</p>
+        <p class="under" aria-live="polite">Du godkjenner i Vipps, og ingenting trekkes i dag.</p>
         <p class="melding" data-melding role="alert" hidden>Kjøpet kunne ikke startes. Ingenting er trukket. Prøv igjen om litt.</p>
       </form>
       <noscript><style>.kjop-skjema { display: none; }</style><p>Kjøpet trenger JavaScript. Slå det på, eller skriv til <a href="mailto:hei@reiretapp.no">hei@reiretapp.no</a>.</p></noscript>
-      <img class="kjop-bilde" src="/bilder/a-bli-far.webp" alt="En partner sitter på venterommet hos jordmor med en notatblokk på fanget og ser bort på den gravide ved siden av seg" width="1170" height="874">
+        <p class="kjop-butikk">Vil du heller kjøpe i appen? Reiret ligger i <a href="https://apps.apple.com/no/app/reiret/id6817496337">App Store</a> og <a href="https://play.google.com/store/apps/details?id=no.fosselien.reiret">Google Play</a>, til samme pris. Har du abonnement der fra før, sier du opp det først, ellers betaler du to ganger.</p>
+      </div>
+      <div class="kjop-mer">
+        <ul class="med">
+          <li>Hver uke forklart, til den som er gravid og til partneren</li>
+          <li>Kontrollene, fødestedet og rettighetene, slik de er i Norge</li>
+          <li>Rietimer, permisjonsplan og «Ring fødeavdelingen»</li>
+          <li>Det første året med babyen, uke for uke og måned for måned</li>
+        </ul>
+        <img src="/bilder/a-bli-far.webp" alt="En partner sitter på venterommet hos jordmor med en notatblokk på fanget og ser bort på den gravide ved siden av seg" width="1170" height="874">
+      </div>
     </div>
-    <h2>Etter kjøpet</h2>
-    <p>Når du har godkjent avtalen i Vipps, laster du ned Reiret, trykker «Har du Reiret fra før?» og logger inn med Vipps. Da er alt åpent, på iPhone og Android.</p>
+    <h2>Slik kommer dere i gang</h2>
+    <ol class="steg">
+      <li>Godkjenn avtalen i Vipps.</li>
+      <li>Last ned Reiret på telefonen, iPhone eller Android.</li>
+      <li>Åpne appen, trykk «Har du Reiret fra før?» og logg inn med Vipps.</li>
+      <li>Del Reiret med partneren under Profil › Deling. Det holder at én av dere betaler.</li>
+    </ol>
     <h2>Prøvetid og trekk</h2>
-    <p>De første 7 dagene er gratis, og det første trekket kommer på dag 8. Deretter trekker Vipps prisen samme dato hver måned eller hvert år. Det kommer ingen merverdiavgift i tillegg, for Studio Fosse Lien er ikke registrert i Merverdiavgiftsregisteret. Bekreftelsen og kvitteringene kommer på e-posten som står i Vipps.</p>
+    <p>De første 7 dagene er gratis, og det første trekket kommer på dag 8. Deretter trekker Vipps prisen samme dato hver måned eller hvert år. Det kommer ingen merverdiavgift i tillegg, for Studio Fosse Lien er ikke registrert i Merverdiavgiftsregisteret. Bekreftelsen, påminnelsen før det første trekket og kvitteringene kommer på e-posten som står i Vipps. Hva vi lagrer om kjøpet, står i <a href="/personvern/">personvernerklæringen</a>.</p>
     <h2>Si opp når du vil</h2>
     <p>Det er ingen bindingstid. Du sier opp på <a href="/abonnement/">reiretapp.no/abonnement</a>, der du logger inn med Vipps, eller i Vipps-appen. Vipps trekker ikke mer etter det, og du beholder Reiret ut prøvetiden eller perioden du har betalt for. Kjøpte du med Vipps for mindre enn 14 dager siden, og det første trekket er tatt, får du i stedet pengene tilbake, og tilgangen slutter med en gang.</p>
     <h2>Angrerett</h2>

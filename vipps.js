@@ -47,19 +47,34 @@ const dato = (iso) =>
     .format(new Date(iso))
     .replaceAll(' ', ' ');
 const kroner = (ore) => `${(ore / 100).toLocaleString('nb-NO')} kr`;
+/** Dagens dato i Oslo, «2026-12-29». */
+const iDag = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Oslo' });
 
 function kjop() {
   const skjema = side.querySelector('form');
   const knapp = skjema.querySelector('button');
-  const linje = skjema.querySelector('#betaling');
+  const under = skjema.querySelector('.under');
+  const ledetekst = under.textContent;
   const melding = skjema.querySelector('[data-melding]');
 
   const oppdater = () => {
-    linje.textContent = skjema.querySelector('[name=plan]:checked').dataset.linje;
+    const valgt = skjema.querySelector('[name=plan]:checked').dataset;
+    skjema.querySelector('#trekk').textContent = valgt.trekk;
+    skjema.querySelector('#deretter').textContent = valgt.deretter;
   };
   const klar = () => {
     knapp.disabled = false;
+    under.textContent = ledetekst;
     oppdater();
+    // Datoene for påminnelsen og det første trekket, regnet fra i dag.
+    for (const el of skjema.querySelectorAll('[data-om]')) {
+      const dag = new Date(Date.parse(iDag()) + el.dataset.om * 24 * 60 * 60 * 1000);
+      el.textContent = dag.toLocaleDateString('nb-NO', {
+        day: 'numeric',
+        month: 'long',
+        timeZone: 'UTC',
+      });
+    }
   };
   skjema.addEventListener('change', oppdater);
   klar();
@@ -68,7 +83,7 @@ function kjop() {
     e.preventDefault();
     melding.hidden = true;
     knapp.disabled = true;
-    linje.textContent = 'Åpner Vipps …';
+    under.textContent = 'Åpner Vipps …';
     try {
       const { url } = await kall({
         handling: 'kjop',
@@ -78,6 +93,7 @@ function kjop() {
       location.assign(url);
     } catch {
       melding.hidden = false;
+      melding.scrollIntoView({ block: 'nearest' });
       klar();
     }
   });
@@ -138,7 +154,6 @@ function abonnement() {
   const loggInn = side.querySelector('[data-logg-inn]');
   const liste = side.querySelector('[data-avtaler]');
   const melding = side.querySelector('[data-melding]');
-  const iDag = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Oslo' });
 
   function ute(grunn) {
     for (const p of side.querySelectorAll('[data-feil]')) p.hidden = p.dataset.feil !== grunn;
@@ -177,7 +192,7 @@ function abonnement() {
         ),
       );
     } else {
-      const tid = a.tilOgMed >= iDag ? 'gjelder' : 'gjaldt';
+      const tid = a.tilOgMed >= iDag() ? 'gjelder' : 'gjaldt';
       el.append(lag('p', `Stoppet. Reiret ${tid} til og med ${dato(a.tilOgMed)}.`));
     }
     return el;

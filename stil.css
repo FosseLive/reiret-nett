@@ -92,7 +92,7 @@ a:hover { text-decoration-thickness: 2px; }
 .helt h1 .linje { display: block; }
 .helt h1 .ord { display: inline-block; white-space: nowrap; }
 .helt h1 .ord > span { display: inline-block; }
-.helt .ingress { color: var(--tekst); max-width: 27rem; text-wrap: pretty; margin: 0; }
+.helt .ingress { color: var(--tekst); max-width: 34rem; text-wrap: pretty; margin: 0; }
 /* App Store-merket står nederst, over åsene. Løftet over Safaris verktøylinje på iPhone.
    Prisen står under, som hos Augneblink, så ingen må lete etter den (23.10). */
 .helt .start {
@@ -220,10 +220,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Avslutningen */
 .slutt { background: var(--mose-lys); padding: clamp(4rem, 8vw, 6.5rem) var(--kant); text-align: center; }
-.slutt img { width: 7rem; height: 7rem; border-radius: 50%; margin: 0 auto 1.5rem; }
+.slutt > div > img { width: 7rem; height: 7rem; border-radius: 50%; margin: 0 auto 1.5rem; }
 .slutt p { color: var(--dempet); margin: 0; }
 .slutt .hent { margin-top: 1.75rem; justify-content: center; }
-.slutt .app-store img, .slutt .merke-play img { width: auto; height: 3.25rem; border-radius: 0; margin: 0; }
 
 /* Fortellingen: bilde og tekst vekselvis, hver del i sin egen tone. */
 .del { padding: clamp(3.5rem, 8vw, 7rem) var(--kant); }
@@ -274,9 +273,9 @@ a:hover { text-decoration-thickness: 2px; }
 .grupper { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); }
 .grupper article { background: var(--flate); border-radius: 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); }
 .grupper h3 { font-size: clamp(1.3rem, 2vw, 1.55rem); letter-spacing: -0.015em; margin: 0 0 1rem; }
-.grupper ul, .pris .med { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; }
-.grupper li, .pris .med li { position: relative; padding-left: 1.75rem; line-height: 1.45; text-wrap: pretty; }
-.grupper li::before, .pris .med li::before {
+.grupper ul, .med { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; }
+.grupper li, .med li { position: relative; padding-left: 1.75rem; line-height: 1.45; text-wrap: pretty; }
+.grupper li::before, .med li::before {
   content: ''; position: absolute; left: 0.15rem; top: 0.35em; width: 0.75rem; height: 0.4rem;
   border-left: 2px solid var(--mose); border-bottom: 2px solid var(--mose); transform: rotate(-45deg);
 }
@@ -348,109 +347,133 @@ footer .sosialt a:hover, footer .sosialt button:hover { border-color: var(--bakg
 .knapp:hover { filter: brightness(1.08); }
 .knapp:disabled { opacity: 0.45; cursor: not-allowed; filter: none; }
 .knapp.stille { background: none; color: var(--mose); box-shadow: inset 0 0 0 2px var(--mose); }
-/* Kjøpsvalget: Vipps først, i sin egen flate i heroen, og butikkene som det andre valget under en
-   tynn strek. Merkene er lavere enn knappen, men aldri under Apples minstemål på 40 punkter. */
-.kjopsvalg { display: grid; justify-items: start; gap: 0.75rem; max-width: 23rem; }
+/* Kjøpsvalget: én knapp med prisen ved siden av, på sin egen flate i heroen så teksten kan leses på
+   maleriet. Butikkene står aldri her (.butikkvalg lenger ned). */
+.kjopsvalg { display: grid; gap: 0.75rem; max-width: 23rem; }
 .kjopsvalg > * { margin: 0; }
-.kjopsvalg .knapp { width: 100%; font-size: 1.15rem; }
-.kjopsvalg .vilkaar, .kjopsvalg .eller { font-size: 0.95rem; line-height: 1.4; }
-/* Linja deles mellom setningene, ikke midt i en. */
-.kjopsvalg .vilkaar span { display: inline-block; }
-.kjopsvalg .eller { width: 100%; padding-top: 0.75rem; border-top: 1px solid var(--strek); color: var(--dempet); }
-.kjopsvalg .hent { gap: 0.6rem; margin: 0; }
-.kjopsvalg :is(.app-store, .merke-play) img { height: 2.75rem; }
+.kjopsvalg .knapp { font-size: 1.15rem; }
+/* Vipps' betalingsmerke, uendret og like høyt som butikkenes merker nederst på siden. */
+.kjopsvalg .vilkaar { display: flex; align-items: center; justify-content: center; gap: 0.9rem; font-size: 0.95rem; line-height: 1.45; text-align: left; }
+.kjopsvalg .vilkaar img { flex: none; width: auto; height: 2.75rem; }
+.kjopsvalg .vilkaar span { text-wrap: balance; }
 .helt .kjopsvalg {
   padding: 1rem; border-radius: 1.5rem; background: rgb(255 253 248 / 0.94);
   box-shadow: 0 12px 32px rgb(30 39 35 / 0.12);
 }
-.helt .kjopsvalg .vilkaar { padding: 0; background: none; }
-/* På brede skjermer står valgene på én linje, så flaten ikke går opp i teksten over. */
+.helt .kjopsvalg .vilkaar { padding: 0 0.35rem; background: none; }
+@media (max-width: 760px) { .helt .kjopsvalg { width: 100%; max-width: 25rem; } }
 @media (min-width: 761px) {
-  :is(.helt, .pris, .slutt) .kjopsvalg { grid-template: 'knapp eller hent' auto 'pris pris pris' auto / auto auto auto; align-items: center; max-width: max-content; column-gap: 1rem; }
-  :is(.helt, .pris, .slutt) .kjopsvalg .knapp { grid-area: knapp; padding-inline: 2.5rem; }
-  :is(.helt, .pris, .slutt) .kjopsvalg .eller { grid-area: eller; padding: 0; border: 0; }
-  :is(.helt, .pris, .slutt) .kjopsvalg .hent { grid-area: hent; margin: 0; }
-  .helt .kjopsvalg .vilkaar { grid-area: pris; padding-inline: 0.35rem; }
-}
-@media (min-width: 761px) and (max-height: 800px) { .helt:has(.kjopsvalg) .ingress { max-width: 34rem; } }
-/* Små telefoner: teksten over får hele bredden, og på de laveste er flaten strammere. */
-@media (max-width: 380px) {
-  .helt:has(.kjopsvalg) .ingress { max-width: none; font-size: 1rem; line-height: 1.5; }
-  .kjopsvalg :is(.app-store, .merke-play) img { height: 2.5rem; }
-}
-@media (max-width: 380px) and (max-height: 650px) {
-  .helt .kjopsvalg { padding: 0.75rem; gap: 0.5rem; }
-  .helt .kjopsvalg .knapp { min-height: 2.75rem; padding-block: 0.4rem; }
-  .helt .kjopsvalg .eller { height: 0; padding: 0; overflow: hidden; }
+  :is(.helt, .pris) .kjopsvalg { grid-template-columns: auto auto; align-items: center; gap: 1.25rem; max-width: max-content; }
+  :is(.helt, .pris) .kjopsvalg .knapp { padding-inline: 2.5rem; }
+  .helt .kjopsvalg { padding-right: 1.75rem; }
 }
 .pris .kjopsvalg { margin-top: 2rem; }
-.slutt .kjopsvalg { justify-items: center; margin: 1.75rem auto 0; }
-.slutt .kjopsvalg .hent { margin: 0; }
-.slutt .kjopsvalg :is(.app-store, .merke-play) img { height: 2.75rem; }
+.appblokk .kjopsvalg { margin-top: 1.25rem; }
+.slutt .kjopsvalg { max-width: 24rem; margin: 1.75rem auto 0; }
+/* Butikkene som det stille andrevalget nederst på forsiden: merkene på telefonen, koden på PC. */
+.butikkvalg { max-width: 24rem; margin: 2.5rem auto 0; padding-top: 2rem; border-top: 1px solid rgb(74 106 71 / 0.25); }
+.butikkvalg h3 { font-size: 1.1rem; margin: 0 0 1rem; }
+.butikkvalg .hent { margin: 0; }
+.butikkvalg :is(.app-store, .merke-play) img { height: 2.75rem; }
+/* Koden til /app/, for den som sitter på PC. Der er butikkene en blindvei. */
+.qr { display: none; }
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .qr { display: flex; align-items: center; justify-content: center; gap: 1.5rem; text-align: left; line-height: 1.45; }
+  .qr span { max-width: 14rem; text-wrap: pretty; }
+  .qr img { flex: none; width: 9.25rem; height: 9.25rem; margin: 0; padding: 0.35rem; border-radius: 1.1rem; background: var(--flate); box-shadow: 0 1px 2px rgb(30 39 35 / 0.06), 0 10px 28px rgb(30 39 35 / 0.08); }
+  .hent:has(+ .qr) { display: none; }
+}
+
+/* Linja nederst på forsiden når ingen av knappene over er på skjermen (fast.js). */
+.fast {
+  position: fixed; z-index: 4; left: 50%; translate: -50% 0;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); width: min(27rem, 100% - 1.5rem);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.6rem 0.6rem 0.6rem 1.4rem; border-radius: 999px; background: var(--flate);
+  box-shadow: 0 1px 2px rgb(30 39 35 / 0.08), 0 14px 36px rgb(30 39 35 / 0.2);
+  visibility: hidden; opacity: 0; transform: translateY(0.75rem);
+  transition: opacity 200ms ease-out, transform 200ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 200ms;
+}
+.fast.framme { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.fast p { margin: 0; font-size: 0.95rem; line-height: 1.35; color: var(--dempet); }
+.fast b { display: block; color: var(--tekst); font-size: 1.05rem; }
+.fast .knapp { flex: none; min-height: 3rem; padding-block: 0.5rem; }
+@media (max-width: 350px) {
+  .fast { padding-left: 1.1rem; }
+  .fast p { font-size: 0.85rem; }
+  .fast .knapp { padding-inline: 1rem; }
+}
+/* Det som får fokus med tastaturet, skal ikke havne under linja. */
+html:has(.fast) { scroll-padding-bottom: 6rem; }
+@media (prefers-reduced-motion: reduce) { .fast { transform: none; transition: none; } }
+/* På en liggende telefon ville den tatt en femdel av skjermen. */
+@media (max-height: 480px) { .fast { display: none; } }
 /* «Send til ham» skal ikke stå som en like tydelig knapp rett under kjøpet. */
 .slutt .kjopsvalg ~ .del { background: none; color: var(--mose); box-shadow: inset 0 0 0 2px var(--mose); }
 .side .melding { color: #9a3b26; }
 
-.side.kjop { max-width: var(--bred); }
-.kjop > h2, .kjop > p { max-width: 40rem; }
+.side.kjop { max-width: var(--bred); padding-top: clamp(1rem, 4vw, 3.5rem); }
+.kjop > h2, .kjop > p, .kjop > ol { max-width: 40rem; }
 .kjop-topp {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 25rem); grid-template-areas: 'tekst skjema' 'bilde skjema';
-  gap: 1.5rem clamp(2rem, 5vw, 4.5rem); align-items: start; margin-bottom: 1rem;
+  display: grid; grid-template: 'tekst valg' auto 'mer valg' 1fr / minmax(0, 1fr) minmax(0, 26rem);
+  gap: 1.5rem clamp(2rem, 6vw, 5.5rem); align-items: start; margin-bottom: 1rem;
 }
 .kjop-tekst { grid-area: tekst; }
-.kjop-tekst .nod { margin: 1.5rem 0 0; }
-.kjop-skjema, .kjop-topp noscript { grid-area: skjema; }
-.kjop-bilde { grid-area: bilde; border-radius: 1.25rem; }
+.kjop h1 { text-wrap: balance; }
+.kjop .ingress { margin: 0; }
+.kjop-valg { grid-area: valg; }
+.kjop-mer { grid-area: mer; }
+.kjop-mer img { margin-top: 2rem; border-radius: 1.25rem; }
+.kjop-butikk { margin: 1.25rem 0.5rem 0; font-size: 0.95rem; line-height: 1.5; }
+.side .kjop-butikk { color: var(--dempet); }
 .kjop-skjema {
-  display: grid; gap: 1rem; background: var(--flate); border-radius: 1.5rem; padding: clamp(1.25rem, 3vw, 1.75rem);
+  display: grid; gap: 1rem; background: var(--flate); border-radius: 1.5rem; padding: clamp(1.1rem, 3vw, 1.75rem);
   box-shadow: 0 1px 2px rgb(30 39 35 / 0.06), 0 12px 32px rgb(30 39 35 / 0.08);
 }
 .kjop-skjema p { margin: 0; text-wrap: pretty; }
-.planer { display: grid; gap: 0.75rem; margin: 0; padding: 0; border: 0; }
-.planer legend { padding: 0; margin-bottom: 0.75rem; font-weight: 700; }
+/* Måned og år side om side, så de sammenlignes med ett blikk og knappen kommer på første skjerm. */
+.planer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 0; padding: 0; border: 0; }
+.planer legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .planer label {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 0.85rem;
-  padding: 0.85rem 1.1rem; border-radius: 1rem; box-shadow: inset 0 0 0 2px var(--strek); cursor: pointer;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 0.1rem 0.5rem;
+  padding: 0.8rem 0.9rem 0.85rem; border-radius: 1.1rem; box-shadow: inset 0 0 0 2px var(--strek); cursor: pointer;
 }
 .planer label:has(:checked) { box-shadow: inset 0 0 0 2px var(--mose); background: var(--mose-lys); }
-.planer input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--mose); }
-.planer .navn { font-weight: 700; }
-.planer .belop { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.planer .per { grid-column: 2 / -1; color: var(--dempet); font-size: 0.95rem; line-height: 1.4; }
+.planer label:has(:focus-visible) { outline: 3px solid var(--mose); outline-offset: 3px; }
+.planer input { grid-area: 1 / 2; width: 1.25rem; height: 1.25rem; margin: 0.2rem 0 0; accent-color: var(--mose); }
+.planer input:focus-visible { outline: none; }
+.planer .navn { grid-area: 1 / 1; font-weight: 700; }
+.planer :is(.belop, .per) { grid-column: 1 / -1; }
+.planer .belop { font-size: 1.75rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.planer .per { color: var(--dempet); font-size: 0.9rem; line-height: 1.35; text-wrap: balance; }
+/* Hva som skjer når, og hva det koster: i dag, påminnelsen og det første trekket. */
+.forlop { margin: 0; padding: 0 0.25rem; list-style: none; }
+.forlop li { position: relative; display: flex; justify-content: space-between; gap: 1rem; padding: 0 0 0.55rem 1.6rem; line-height: 1.45; }
+.forlop li:last-child { padding-bottom: 0; }
+.forlop li::before {
+  content: ''; position: absolute; left: 0; top: 0.42em; width: 0.7rem; height: 0.7rem; border-radius: 50%;
+  background: var(--flate); box-shadow: inset 0 0 0 2px var(--mose);
+}
+.forlop li:first-child::before { background: var(--mose); }
+.forlop li:not(:last-child)::after { content: ''; position: absolute; left: calc(0.35rem - 1px); top: 1.2em; bottom: -0.35em; width: 2px; background: var(--mose-lys); }
+.forlop b { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .kjop-skjema .vilkaar-kort, .kjop-skjema .under { color: var(--dempet); font-size: 0.95rem; line-height: 1.45; }
-.godta { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; font-weight: 700; cursor: pointer; }
-.godta input { flex: none; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: var(--mose); }
+.vilkaar-kort b { color: var(--tekst); }
+.kjop-skjema .under { text-align: center; text-wrap: balance; }
 .kjop-skjema .vipps-inn { margin: 0; justify-self: center; }
 @media (max-width: 380px) { .kjop-skjema { padding-inline: 0.6rem; } }
 
-/* /app/ når kjøpet på nettet er åpnet: lenken i TikTok-bioen, så telefonen kommer først. */
-.side.app { max-width: 62rem; display: grid; gap: 2.5rem; }
-.app h1 { text-wrap: balance; }
-.app .ingress { margin-bottom: 1.75rem; }
-.app .kjop-skjema { max-width: 25rem; }
-.app-butikker { max-width: 25rem; margin-top: 1.5rem; }
-.app-butikker p { margin: 0 0 0.75rem; color: var(--dempet); }
-.app-butikker .hent { gap: 0.6rem; margin: 0; }
-.side > .app-bilde {
-  width: min(17rem, 78%); margin: 0 auto; border-radius: 2.4rem; border: 7px solid var(--tekst);
-  background: var(--tekst); box-shadow: 0 24px 48px rgb(30 39 35 / 0.18);
-}
-.app .app-steg > h2:first-child { margin-top: 0; }
-.app-steg ol { padding-left: 1.4rem; margin: 0 0 1.5rem; }
-.app-steg li { padding-left: 0.3rem; margin-bottom: 0.4rem; }
-.app-steg li::marker { font-weight: 700; color: var(--mose); }
-@media (min-width: 861px) {
-  .side.app { grid-template: 'tekst bilde' auto 'steg bilde' 1fr / minmax(0, 1fr) auto; gap: 2.5rem clamp(2.5rem, 7vw, 6rem); }
-  .app-tekst { grid-area: tekst; }
-  .app-steg { grid-area: steg; }
-  .side > .app-bilde { grid-area: bilde; width: 18rem; }
-}
+/* Nummererte steg: etter kjøpet, på takkesiden og på /invitert/. */
+.steg { padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
+.steg li { padding-left: 0.3rem; margin-bottom: 0.4rem; }
+.steg li::marker { font-weight: 700; color: var(--mose); }
 
 .side.takk { text-align: center; padding-block: clamp(2rem, 8vh, 5rem) clamp(5rem, 14vh, 9rem); }
 .takk p { text-wrap: balance; }
 .takk .maskot { width: 7rem; height: 7rem; margin: 0 auto 1.5rem; border-radius: 50%; }
 .takk .ingress { margin-inline: auto; }
-.takk .hent { justify-content: center; margin: 1.75rem 0; }
+.takk .hent, .takk .qr { justify-content: center; margin: 1.75rem 0; }
+.takk .steg { width: fit-content; margin-inline: auto; text-align: left; }
 .takk .dempet { color: var(--dempet); font-size: 1rem; }
 
 .vipps-inn { display: block; margin: 1.25rem 0 0; padding: 0; border: 0; background: none; border-radius: 999px; cursor: pointer; }
@@ -475,7 +498,8 @@ footer .sosialt a:hover, footer .sosialt button:hover { border-color: var(--bakg
 .skjema .felt { padding-bottom: 1.5rem; border-bottom: 1px solid var(--strek); }
 
 @media (max-width: 860px) {
-  .kjop-topp { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'tekst' 'skjema' 'bilde'; }
+  .side.kjop { padding-top: 0.5rem; }
+  .kjop-topp { grid-template: 'tekst' 'valg' 'mer' / minmax(0, 1fr); row-gap: 1.25rem; }
 }
 
 /* Artiklene: svaret står først og litt større, appen og kildene kommer til slutt. */
@@ -519,6 +543,12 @@ footer .sosialt a:hover, footer .sosialt button:hover { border-color: var(--bakg
   .maleri { object-position: 75% 50%; }
   .helt .tekst { top: clamp(5rem, 11vh, 8rem); }
   .helt .ingress { font-size: 1.1rem; max-width: 19.5rem; }
+}
+/* Lave telefoner, også en vanlig iPhone med Safaris linjer: redet litt ned og teksten i full bredde,
+   så den går klar av fuglene. */
+@media (max-aspect-ratio: 4/5) and (max-height: 700px) {
+  .maleri { object-position: 75% 0; }
+  .helt .ingress { font-size: 1rem; line-height: 1.5; max-width: none; }
 }
 @media (min-aspect-ratio: 2/1) {
   .maleri { object-position: 100% 60%; }
