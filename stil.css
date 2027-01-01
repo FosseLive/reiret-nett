@@ -446,6 +446,12 @@ html:has(.fast) { scroll-padding-bottom: 6rem; }
 .planer :is(.belop, .per) { grid-column: 1 / -1; }
 .planer .belop { font-size: 1.75rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .planer .per { color: var(--dempet); font-size: 0.9rem; line-height: 1.35; text-wrap: balance; }
+/* Albumet er det tredje valget (ALBUM_APEN), på en lav rad under de to andre. */
+.planer label:nth-of-type(3) { grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr) auto; }
+.planer label:nth-of-type(3) .navn { grid-column: 1 / 3; }
+.planer label:nth-of-type(3) input { grid-column: 3; }
+.planer label:nth-of-type(3) .belop { grid-area: 2 / 1; align-self: baseline; font-size: 1.25rem; }
+.planer label:nth-of-type(3) .per { grid-area: 2 / 2 / auto / -1; align-self: baseline; }
 /* Hva som skjer når, og hva det koster: i dag, påminnelsen og det første trekket. */
 .forlop { margin: 0; padding: 0 0.25rem; list-style: none; }
 .forlop li { position: relative; display: flex; justify-content: space-between; gap: 1rem; padding: 0 0 0.55rem 1.6rem; line-height: 1.45; }
@@ -467,6 +473,26 @@ html:has(.fast) { scroll-padding-bottom: 6rem; }
 .steg { padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
 .steg li { padding-left: 0.3rem; margin-bottom: 0.4rem; }
 .steg li::marker { font-weight: 700; color: var(--mose); }
+
+/* /familien/: invitasjonen til et familiealbum. Store steg, for den som er her, er ofte ikke vant med apper. */
+.invitasjon h1 { font-size: clamp(2.2rem, 9vw, 3.5rem); line-height: 1.05; text-wrap: balance; }
+.invitasjon-steg { list-style: none; counter-reset: steg; display: grid; gap: 1rem; margin: 2rem 0; padding: 0; }
+.invitasjon-steg li {
+  counter-increment: steg; display: grid; grid-template-columns: auto 1fr; gap: 1.1rem 1rem; align-items: center;
+  padding: 1.4rem; border-radius: 1.5rem; background: var(--flate); box-shadow: 0 1px 2px rgb(30 39 35 / 0.06), 0 10px 28px rgb(30 39 35 / 0.07);
+}
+.invitasjon-steg li::before {
+  content: counter(steg); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  background: var(--krem); color: var(--mose); font-size: 1.3rem; font-weight: 800;
+}
+.invitasjon-steg h2 { margin: 0; font-size: 1.4rem; line-height: 1.2; text-wrap: balance; }
+.invitasjon-steg :is(p, .knapp) { grid-column: 1 / -1; margin: 0; }
+.invitasjon-steg .knapp { min-height: 4rem; font-size: 1.3rem; }
+.invitasjon-steg :is(.app-store, .merke-play) img { height: 3.75rem; }
+[data-telefon='ios'] .invitasjon .merke-play, [data-telefon='android'] .invitasjon .app-store { display: none; }
+.topplinje:has(+ main .invitasjon) nav, .bare-ios, .bare-android, .bare-annet { display: none; }
+[data-telefon='ios'] .bare-ios, [data-telefon='android'] .bare-android, [data-telefon='annet'] .bare-annet { display: block; }
+[data-hentet] .invitasjon-steg li:first-child { opacity: 0.55; box-shadow: none; }
 
 .side.takk { text-align: center; padding-block: clamp(2rem, 8vh, 5rem) clamp(5rem, 14vh, 9rem); }
 .takk p { text-wrap: balance; }

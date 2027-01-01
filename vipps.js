@@ -85,9 +85,12 @@ function kjop() {
     knapp.disabled = true;
     under.textContent = 'Åpner Vipps …';
     try {
+      // Albumet er et eget produkt, og alltid årlig. Det er den tredje knappen i skjemaet.
+      const album = skjema.elements.plan.value === 'album';
       const { url } = await kall({
         handling: 'kjop',
-        plan: skjema.elements.plan.value,
+        plan: album ? 'ar' : skjema.elements.plan.value,
+        ...(album && { produkt: 'album' }),
         samtykke: skjema.dataset.samtykke,
       });
       location.assign(url);
@@ -106,13 +109,17 @@ function kjop() {
  * nattjobben aktiverer avtalen uansett, så siden gir opp etter et halvt minutt.
  */
 async function takk() {
-  const ref = new URLSearchParams(location.search).get('ref');
-  if (!ref) return vis('klar');
+  const adresse = new URLSearchParams(location.search);
+  const ref = adresse.get('ref');
+  // Lenken i bekreftelsen på e-post har ingen referanse.
+  if (!ref) return vis(adresse.get('vare') === 'album' ? 'klar-album' : 'klar');
   for (let forsok = 0; forsok < 15; forsok++) {
     try {
-      const { status } = await kall({ handling: 'avtale', ref });
-      if (status === 'ACTIVE') return vis('klar');
-      if (status === 'DOBBEL') return vis('dobbel');
+      const { status, produkt } = await kall({ handling: 'avtale', ref });
+      // Eldre svar har ikke produkt, og er alltid Reiret.
+      const album = produkt === 'album' ? '-album' : '';
+      if (status === 'ACTIVE') return vis(`klar${album}`);
+      if (status === 'DOBBEL') return vis(`dobbel${album}`);
       if (status !== 'PENDING') return vis('avbrutt');
     } catch (e) {
       if (e.status === 404) return vis('klar');
@@ -177,12 +184,16 @@ function abonnement() {
   }
   function kort(a) {
     const [navn, per] = PLAN[a.plan] ?? PLAN.maned;
+    const album = a.produkt === 'album';
     const el = lag('article', '', 'avtale');
-    el.append(lag('h3', navn), lag('p', `${kroner(a.prisOre)} ${per}`, 'kostnad'));
+    el.append(
+      lag('h3', album ? 'Albumet' : navn),
+      lag('p', `${kroner(a.prisOre)} ${per}`, 'kostnad'),
+    );
     if (a.status === 'ACTIVE') {
       const knapp = lag('button', 'Si opp abonnementet', 'knapp stille');
       knapp.type = 'button';
-      knapp.addEventListener('click', () => siOpp(a.id, knapp));
+      knapp.addEventListener('click', () => siOpp(a.id, knapp, album));
       el.append(lag('p', `Neste trekk er ${dato(a.nesteTrekk)}.`), knapp);
     } else if (a.status === 'ANGRET') {
       el.append(
@@ -193,7 +204,9 @@ function abonnement() {
       );
     } else {
       const tid = a.tilOgMed >= iDag() ? 'gjelder' : 'gjaldt';
-      el.append(lag('p', `Stoppet. Reiret ${tid} til og med ${dato(a.tilOgMed)}.`));
+      el.append(
+        lag('p', `Stoppet. ${album ? 'Albumet' : 'Reiret'} ${tid} til og med ${dato(a.tilOgMed)}.`),
+      );
     }
     return el;
   }
@@ -203,9 +216,9 @@ function abonnement() {
     vis('inne');
   }
 
-  async function siOpp(id, knapp) {
-    const sporsmal =
-      'Vil du si opp Reiret? Vipps trekker ikke mer. Er det mindre enn 14 dager siden du kjøpte, og det første trekket er tatt, får du pengene tilbake, og tilgangen slutter med en gang. Ellers beholder du Reiret ut prøvetiden eller perioden du har betalt for.';
+  async function siOpp(id, knapp, album) {
+    const vare = album ? 'albumet' : 'Reiret';
+    const sporsmal = `Vil du si opp ${vare}? Vipps trekker ikke mer. Er det mindre enn 14 dager siden du kjøpte, og det første trekket er tatt, får du pengene tilbake, og tilgangen slutter med en gang. Ellers beholder du ${vare} ut prøvetiden eller perioden du har betalt for.`;
     if (!confirm(sporsmal)) return;
     melding.hidden = true;
     knapp.disabled = true;
